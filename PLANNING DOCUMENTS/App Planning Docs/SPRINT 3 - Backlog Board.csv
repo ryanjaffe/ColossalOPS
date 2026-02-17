@@ -1,0 +1,11 @@
+id,title,priority,owner,estimate_days,depends_on,status,definition_of_done
+T21,Global Search v1 (Cross-Area),P0,Frontend+Backend,2.5,T20,Done,"/search returns indexed results across learning modules, labs, docs, and runbooks with usable relevance ordering."
+T22,Command Bar Actions v1,P0,Frontend,1.5,T21,Done,"Command bar supports search and quick actions (open/run/navigate) with keyboard-first interaction."
+T23,Runbook Library plus Viewer,P0,Frontend+Backend,3,"T20;T21",Done,"/runbooks and /runbooks/:runbookId ship with list filters, tags, and read-only viewer."
+T24,Runbook Run Mode v1,P0,Frontend+Backend,3,T23,Done,"/runbooks/:runbookId/run supports step progression, run state, and evidence linkage."
+T25,Docs Reader v1,P1,Frontend+Backend,2,"T20;T21",Done,"/docs and /docs/:docId render structured docs with tag/category navigation."
+T26,Authoring and Publishing Foundations,P0,Backend+Frontend,3.5,"T23;T25",Done,"Draft/published workflow exists for docs (and runbooks baseline) with approval-ready status transitions."
+T27,Admin Core v1 (Role-Gated),P1,Frontend+Backend,3,T26,Done,"/admin/content ships first, then baseline /admin/users and /admin/roles with role checks."
+T28,External Integrations Foundation,P1,Backend+Frontend,2.5,T27,Done,"/admin/integrations supports provider config stubs and health status for first integration targets."
+T29,Analytics and Manager Dashboards v1,P2,Backend+Frontend,2,T24,Done,"Manager-facing usage and completion metrics dashboard is available with basic filtering."
+T30,Sprint 2 Carryover Closeout,P0,Repo Admin+QA,1,"T18;T19",In Progress (Manual/External),"Branch protection is enforced and Lighthouse NO_FCP decision is documented as stable gate policy."

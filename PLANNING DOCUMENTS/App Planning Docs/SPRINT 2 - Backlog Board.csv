@@ -1,0 +1,11 @@
+id,title,priority,owner,estimate_days,depends_on,status,definition_of_done
+T11,API-backed Learning Content,P0,Frontend+Backend,2,T4,Done,"Module catalog and module content load from API with schema validation and status-aware errors."
+T12,Lab Attempts and Resume Hydration,P0,Frontend+Backend,2.5,T11,Done,"Lab scenario, attempt create/update, latest-attempt resume, evidence, note, and export are wired to API contracts."
+T13,Learning Content Pipeline v2,P0,Frontend,1.5,T11,Done,"Markdown-derived generated module content is validated and consumed through structured module/section shape."
+T14,Lab Reuse Validation,P1,Frontend,1,T12,Done,"Second troubleshooting lab scenario runs on same branching/evidence/export engine without custom page logic."
+T15,Stabilization Guardrails,P0,Frontend,1.5,"T11;T12",Done,"Input limits, reset flows, telemetry events, loading/error states, and auth/forbidden handling implemented."
+T16,Quality Gate Expansion,P0,QA,1.5,"T12;T15",Done,"Happy path, resume, and strict fail-closed E2E checks pass and are wired into CI workflow."
+T17,Sprint 2 Exit Review,P1,Product+Tech Lead,0.5,T16,Done,"Exit review documents completed scope, deferred scope, open risks, and manual follow-ups."
+T18,Branch Protection Enforcement,P1,Repo Admin,0.25,T16,Open (Manual),"Default branch requires Accessibility Check workflow and required PR review rules."
+T19,Lighthouse NO_FCP Root-Cause,P2,QA,1,T16,Open,"Headless Lighthouse NO_FCP environment issue is diagnosed and a stable gate policy is finalized."
+T20,Deferred Surface Delivery Planning,P2,Product,0.5,T17,Deferred,"Search, admin, tools, and runbooks expansion is scoped for Sprint 3+ planning."

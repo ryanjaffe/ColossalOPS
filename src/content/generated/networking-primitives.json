@@ -1,0 +1,149 @@
+{
+  "module": {
+    "id": "networking-primitives",
+    "slug": "networking-primitives",
+    "title": "Module 10: Networking Primitives (the minimum vocabulary)",
+    "tier": "networking",
+    "status": "published",
+    "version": 1,
+    "source_file": "4 - Networking Tier Lesson.md"
+  },
+  "lessonSections": [
+    {
+      "id": "networking-primitives-s01-10-1-ip-subnet-gateway-your-street-address-neighborhood-and-exit",
+      "module_id": "networking-primitives",
+      "order_index": 1,
+      "heading": "10.1 IP, Subnet, Gateway — “your street address, neighborhood, and exit”",
+      "section_type": "explanation",
+      "body_markdown": "Teach with a consistent analogy:\n\n- **IP address** = your house address\n\n- **Subnet mask/prefix** = your neighborhood boundary (who’s “local”)\n\n- **Default gateway** = the exit to other neighborhoods (router)\n\n\n**Failure fingerprints (MSP common):**\n\n- Wrong IP/subnet → can’t reach local resources or weird partial connectivity\n\n- Wrong gateway → can reach local devices, not the internet/other networks\n\n- Duplicate IP → intermittent connectivity, “it works then dies”\n\n\n**Fast checks:**\n\n- Confirm IP/subnet/gateway on the endpoint\n\n- Compare to known-good device on same network\n\n\n---\n"
+    },
+    {
+      "id": "networking-primitives-s02-10-2-dns-the-phonebook-and-why-it-s-always-guilty-until-proven-innocent",
+      "module_id": "networking-primitives",
+      "order_index": 2,
+      "heading": "10.2 DNS — “the phonebook” (and why it’s always guilty until proven innocent)",
+      "section_type": "explanation",
+      "body_markdown": "- DNS turns names into IPs (and sometimes vice versa)\n\n- Apps usually talk to **names**, not raw IPs\n\n\n**DNS failure fingerprints:**\n\n- “Internet works by IP but not by name”\n\n- One app/site fails, others work (split DNS, filtering, cached bad record)\n\n- New site deployment not reachable (TTL/caching)\n\n\n**Fast checks:**\n\n- Test name resolution (nslookup/dig)\n\n- Try alternate DNS (as a diagnostic, not a permanent fix)\n\n- Test by IP vs by name\n\n\n---\n"
+    },
+    {
+      "id": "networking-primitives-s03-10-3-dhcp-automatic-addressing",
+      "module_id": "networking-primitives",
+      "order_index": 3,
+      "heading": "10.3 DHCP — “automatic addressing”",
+      "section_type": "explanation",
+      "body_markdown": "- DHCP hands out IP, subnet, gateway, DNS, lease time\n\n- It’s a convenience service; if it’s wrong, _everything downstream looks broken_\n\n\n**DHCP failure fingerprints:**\n\n- “169.254.x.x” (self-assigned/APIPA) → DHCP not reached\n\n- Endpoint gets an IP but wrong DNS/gateway options → consistent failures across many users\n\n- Lease conflicts → intermittent weirdness\n\n\n**Fast checks:**\n\n- Renew lease\n\n- Compare DHCP options to known good\n\n- Check scope exhaustion / rogue DHCP\n\n\n---\n"
+    },
+    {
+      "id": "networking-primitives-s04-10-4-ports-vs-protocols-client-server-msp-reality",
+      "module_id": "networking-primitives",
+      "order_index": 4,
+      "heading": "10.4 Ports vs Protocols + Client/Server (MSP reality)",
+      "section_type": "explanation",
+      "body_markdown": "- **Protocol** = the “language” (TCP, UDP, HTTP, SMB)\n\n- **Port** = the “door number” for a service (443, 80, 53, 445, 3389)\n\n- **Client** initiates; **server** listens\n\n\n**Common MSP misunderstandings you fix early:**\n\n- “Port 443 is open” doesn’t guarantee the _app_ works (could be TLS/cert/L7 issue)\n\n- “Ping fails” doesn’t always mean down (ICMP may be blocked)\n\n\n---\n\n**Module 10 mini-checkpoint:**\n\n- Can reach IPs but not names → likely? (DNS)\n\n- 169.254.x.x on Windows → likely? (DHCP failure)\n\n- Can reach local printer but not websites → likely? (gateway/DNS depending on symptoms)\n\n\n---\n\n# Module 11: OSI Model for Troubleshooting (the map, not trivia)\n"
+    },
+    {
+      "id": "networking-primitives-s05-11-0-the-osi-rule-of-thumb-teach-this-as-the-habit",
+      "module_id": "networking-primitives",
+      "order_index": 5,
+      "heading": "11.0 The OSI rule of thumb (teach this as the habit)",
+      "section_type": "callout",
+      "body_markdown": "When troubleshooting:\n\n1. **Start at the highest layer that matches the symptom**\n\n2. If unclear, **walk down** until something fails\n\n3. Fix at the _lowest failing layer_ (because higher layers depend on it)\n\n\nAlso teach: **Don’t skip layers**. Verify assumptions.\n\n---\n\n## Layer-by-layer: what it is, what breaks, what to test\n"
+    },
+    {
+      "id": "networking-primitives-s06-l1-physical-is-there-a-usable-signal",
+      "module_id": "networking-primitives",
+      "order_index": 6,
+      "heading": "L1 Physical — “is there a usable signal?”",
+      "section_type": "explanation",
+      "body_markdown": "**What it is:** cables, radio signal, link negotiation, power to NICs/switch ports\n**Breaks look like:**\n\n- No link light / “network cable unplugged”\n\n- Wi-Fi connected but weak/unstable, lots of drops\n\n- Speed negotiating down (1G → 100M)\n\n\n**Fast tests:**\n\n- Link lights, swap cable/port, bypass dock\n\n- Wi-Fi RSSI/signal strength, move closer, switch bands (2.4/5/6GHz)\n\n\n---\n"
+    },
+    {
+      "id": "networking-primitives-s07-l2-data-link-are-we-talking-on-the-local-segment",
+      "module_id": "networking-primitives",
+      "order_index": 7,
+      "heading": "L2 Data Link — “are we talking on the local segment?”",
+      "section_type": "explanation",
+      "body_markdown": "**What it is:** MAC addresses, switching, VLANs, ARP\n**Breaks look like:**\n\n- Connected but can’t reach gateway (even with correct IP)\n\n- Works on one switch port but not another (VLAN mismatch)\n\n- Intermittent “can’t find device” on LAN\n\n\n**Fast tests:**\n\n- Check VLAN assignment on the port/AP (if you have access)\n\n- Flush/inspect ARP; look for duplicate IP symptoms\n\n- Try reaching the default gateway’s MAC/ARP behavior (conceptually)\n\n\n---\n"
+    },
+    {
+      "id": "networking-primitives-s08-l3-network-can-packets-route-to-the-destination-network",
+      "module_id": "networking-primitives",
+      "order_index": 8,
+      "heading": "L3 Network — “can packets route to the destination network?”",
+      "section_type": "explanation",
+      "body_markdown": "**What it is:** IP routing, subnets, ICMP, path selection\n**Breaks look like:**\n\n- Can reach gateway but not beyond\n\n- Site-to-site routing issues, wrong subnet mask\n\n- Traceroute dies at a specific hop\n\n\n**Fast tests:**\n\n- Ping gateway, then ping a known public IP\n\n- Traceroute to see where it stops\n\n- Validate subnet/gateway consistency vs known good\n\n\n---\n"
+    },
+    {
+      "id": "networking-primitives-s09-l4-transport-can-we-establish-the-right-kind-of-connection",
+      "module_id": "networking-primitives",
+      "order_index": 9,
+      "heading": "L4 Transport — “can we establish the right kind of connection?”",
+      "section_type": "explanation",
+      "body_markdown": "**What it is:** TCP vs UDP, ports, session establishment, firewalls/NAT\n**Breaks look like:**\n\n- “Connection timed out” (blocked port / no response)\n\n- App fails but browsing works (different ports/protocols)\n\n- VPN connects but specific apps fail (split tunnel/firewall rules)\n\n\n**Fast tests:**\n\n- Test TCP port reachability (443/3389/445 as needed)\n\n- Compare behavior on different network (hotspot test)\n\n- Check endpoint firewall/EDR blocks (common in MSP land)\n\n\n---\n"
+    },
+    {
+      "id": "networking-primitives-s10-l5-session-does-the-conversation-stay-alive",
+      "module_id": "networking-primitives",
+      "order_index": 10,
+      "heading": "L5 Session — “does the conversation stay alive?”",
+      "section_type": "explanation",
+      "body_markdown": "**What it is:** session state, reconnect behavior, VPN tunnels concept\n**Breaks look like:**\n\n- Frequent disconnects, re-auth loops\n\n- RDP drops after a minute, VPN tunnel flaps\n\n- Works briefly then dies (stateful firewall/timeouts)\n\n\n**Fast tests:**\n\n- Look for idle timeouts, keepalive issues (conceptually)\n\n- Test stability over time (continuous ping vs app session)\n\n- Try alternate network to isolate stateful middlebox issues\n\n\n---\n"
+    },
+    {
+      "id": "networking-primitives-s11-l6-presentation-are-we-agreeing-on-format-and-security",
+      "module_id": "networking-primitives",
+      "order_index": 11,
+      "heading": "L6 Presentation — “are we agreeing on format and security?”",
+      "section_type": "explanation",
+      "body_markdown": "**What it is:** TLS/SSL, certificates, encoding/compression\n**Breaks look like:**\n\n- Certificate warnings, “cannot establish secure connection”\n\n- Only fails on corporate network (TLS inspection / missing root CA)\n\n- Garbled characters/data parsing issues (encoding mismatch)\n\n\n**Fast tests:**\n\n- Check device time/date (kills cert validation)\n\n- Identify inspection proxy/root CA deployment issues\n\n- Browser certificate viewer / app trust store behavior\n\n\n---\n"
+    },
+    {
+      "id": "networking-primitives-s12-l7-application-does-the-service-actually-work",
+      "module_id": "networking-primitives",
+      "order_index": 12,
+      "heading": "L7 Application — “does the service actually work?”",
+      "section_type": "explanation",
+      "body_markdown": "**What it is:** HTTP(S), SMTP, SMB, RDP, DNS (as an app), APIs\n**Breaks look like:**\n\n- 401/403/500 errors, auth failures\n\n- “Mailbox can’t be reached” (SMTP/Autodiscover/identity chain)\n\n- SMB share prompts for creds repeatedly (auth + SMB)\n\n\n**Fast tests:**\n\n- Try the service from another device/user\n\n- Check service health/status (M365, ISP, vendor)\n\n- Validate app configuration (proxy settings, endpoints, cached creds)\n\n\n---\n\n**Module 11 mini-checkpoint:**\n\n- You can ping the gateway but DNS fails → which layers? (L3 OK, L7 DNS app failing / L7+)\n\n- Website gives cert error only at office → likely layer? (L6, possibly L4 if inspection blocks)\n\n- Wi-Fi shows connected but no internet and link speed is low → start where? (L1/L2)\n\n\n---\n\n# Module 12: Packet Journey (end-to-end story)\n"
+    },
+    {
+      "id": "networking-primitives-s13-12-1-i-type-a-url-the-story-teach-as-a-timeline",
+      "module_id": "networking-primitives",
+      "order_index": 13,
+      "heading": "12.1 “I type a URL” — the story (teach as a timeline)",
+      "section_type": "explanation",
+      "body_markdown": "1. **L7**: Browser wants `https://example.com`\n\n2. **DNS lookup** happens (**L7 app**, riding on UDP/TCP **L4**, on IP **L3**)\n\n3. Browser opens **TCP** connection to IP:443 (**L4**)\n\n4. **TLS handshake** validates certificate + negotiates encryption (**L6**)\n\n5. Browser sends **HTTP request** (GET/POST) (**L7**)\n\n6. Response comes back; browser renders content (**L7**)\n\n\n**Important MSP insight:** many “internet issues” are actually **DNS** or **TLS** or **proxy** issues, not “the internet is down.”\n\n---\n"
+    },
+    {
+      "id": "networking-primitives-s14-12-2-where-osi-shows-up-in-real-tools-tie-the-story-to-diagnostics",
+      "module_id": "networking-primitives",
+      "order_index": 14,
+      "heading": "12.2 Where OSI shows up in real tools (tie the story to diagnostics)",
+      "section_type": "explanation",
+      "body_markdown": "Use “which step fails?” as the guiding question:\n\n- **Check link / Wi-Fi quality (L1):** signal strength, link lights, negotiated speed\n\n- **Check IP config (L3):** IP/subnet/gateway from `ipconfig`\n\n- **Check DNS (L7/L4):** `nslookup example.com`\n\n- **Check reachability (L3):** `ping` a public IP\n\n- **Check path (L3):** `traceroute`\n\n- **Check port (L4):** test TCP 443 reachability\n\n- **Check TLS (L6):** browser cert details / time sync\n\n- **Check HTTP (L7):** `curl`/browser dev tools (status codes)\n\n\nTeach it as a decision tree:\n\n- If name fails → DNS branch\n\n- If IP ping fails → routing branch\n\n- If port fails → firewall/NAT branch\n\n- If TLS fails → cert/time/inspection branch\n\n- If HTTP returns 403/500 → app/auth/server branch\n\n\n---\n"
+    },
+    {
+      "id": "networking-primitives-s15-12-3-packet-journey-variants-great-for-labs",
+      "module_id": "networking-primitives",
+      "order_index": 15,
+      "heading": "12.3 “Packet journey” variants (great for labs)",
+      "section_type": "explanation",
+      "body_markdown": "- **Teams call**: DNS → UDP/TCP mix → NAT traversal → jitter sensitivity (L4/L5 emphasis)\n\n- **SMB file share**: DNS → TCP 445 → auth tokens → permissions (L4 + identity overlap)\n\n- **VPN**: tunnel establishment (L5) + route injection (L3) + DNS behavior changes (L7)\n\n\n---\n\n**Module 12 mini-checkpoint:**\n\n- DNS resolves, TCP connects, TLS fails → what layers are implicated? (L6 primarily)\n\n- TCP 443 blocked but ping works → what layer? (L4)\n\n- HTTP returns 403 → what layer? (L7 auth/permissions)\n\n\n---\n\n# Perception of Choice: OSI-first vs Packet-journey-first\n"
+    },
+    {
+      "id": "networking-primitives-s16-option-a-osi-first",
+      "module_id": "networking-primitives",
+      "order_index": 16,
+      "heading": "Option A: OSI-first",
+      "section_type": "explanation",
+      "body_markdown": "Teach layers as buckets, then plug primitives/tools into each bucket, then do packet journey as capstone.\n"
+    },
+    {
+      "id": "networking-primitives-s17-option-b-packet-journey-first",
+      "module_id": "networking-primitives",
+      "order_index": 17,
+      "heading": "Option B: Packet-journey-first",
+      "section_type": "explanation",
+      "body_markdown": "Teach the URL story first, then introduce OSI as “labels for each step,” then go layer-by-layer for troubleshooting.\n\nSame competencies, different narrative.\n\n---\n\n# Practical add-ons that make this tier feel real\n\n- **1-page OSI Troubleshooting Map:** layer → symptoms → first 2 tests → common MSP causes\n\n- **“I type a URL” flow card:** DNS → TCP → TLS → HTTP with checkpoints\n\n- **Port/Protocol cheat sheet:** 53, 80, 443, 445, 3389, 25/587, etc.\n\n- **Ticket scripts:** what to ask users (“Does it work on hotspot?” “Does it fail by name or IP?”)"
+    }
+  ]
+}

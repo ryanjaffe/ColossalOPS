@@ -1,0 +1,38 @@
+{
+  "name": "colossalops-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run content:validate && vite build",
+    "build:e2e:happy": "npm run content:validate && BUILD_OUT_DIR=dist-e2e-happy vite build",
+    "build:e2e:resume": "npm run content:validate && BUILD_OUT_DIR=dist-e2e-resume VITE_USE_API_CONTENT=true vite build",
+    "build:e2e:strict": "npm run content:validate && BUILD_OUT_DIR=dist-e2e-strict VITE_USE_API_CONTENT=true VITE_API_CONTENT_ALLOW_FALLBACK=false vite build",
+    "preview": "vite preview",
+    "a11y:axe": "node scripts/run-axe.mjs http://127.0.0.1:4173",
+    "a11y:lighthouse": "node scripts/run-lighthouse.mjs http://127.0.0.1:4173",
+    "a11y:check": "npm run build && concurrently -k -s first \"npm run preview -- --host 127.0.0.1 --port 4173\" \"wait-on http://127.0.0.1:4173 && npm run a11y:axe && npm run a11y:lighthouse\"",
+    "e2e:happy": "node scripts/run-e2e-happy-path.mjs http://127.0.0.1:4173",
+    "e2e:check": "npm run build:e2e:happy && concurrently -k -s first \"npm run preview -- --outDir dist-e2e-happy --host 127.0.0.1 --port 4173\" \"wait-on http://127.0.0.1:4173 && npm run e2e:happy\"",
+    "e2e:resume": "node scripts/run-e2e-resume.mjs http://127.0.0.1:4174",
+    "e2e:resume:check": "npm run build:e2e:resume && concurrently -k -s first \"npm run preview -- --outDir dist-e2e-resume --host 127.0.0.1 --port 4174\" \"wait-on http://127.0.0.1:4174 && npm run e2e:resume\"",
+    "e2e:strict": "node scripts/run-e2e-strict-auth.mjs http://127.0.0.1:4173",
+    "e2e:strict:check": "npm run build:e2e:strict && concurrently -k -s first \"npm run preview -- --outDir dist-e2e-strict --host 127.0.0.1 --port 4173\" \"wait-on http://127.0.0.1:4173 && npm run e2e:strict\"",
+    "content:build": "node scripts/build-learning-content.mjs",
+    "content:validate": "node scripts/validate-learning-content.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "concurrently": "^9.2.0",
+    "lighthouse": "^12.6.0",
+    "playwright": "^1.55.0",
+    "wait-on": "^8.0.3",
+    "vite": "^5.4.10"
+  }
+}

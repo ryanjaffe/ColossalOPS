@@ -1,0 +1,165 @@
+{
+  "module": {
+    "id": "services-core",
+    "slug": "services-core",
+    "title": "Module 13: Name and Directory Services",
+    "tier": "services",
+    "status": "published",
+    "version": 1,
+    "source_file": "5 - Services Tier.md"
+  },
+  "lessonSections": [
+    {
+      "id": "services-core-s01-a-records-you-see-in-real-tickets",
+      "module_id": "services-core",
+      "order_index": 1,
+      "heading": "A) Records you see in real tickets",
+      "section_type": "explanation",
+      "body_markdown": "Teach a “top 10” set:\n\n- **A / AAAA**: name → IPv4/IPv6\n\n- **CNAME**: alias → canonical name\n\n- **MX**: where mail should go\n\n- **TXT**: “misc text,” but critical for SPF/DKIM/DMARC and verification\n\n- **SRV**: service discovery (common in AD and some apps)\n\n- **PTR**: reverse lookup (IP → name), used in some mail/security contexts\n\n\n**MSP translation:** most SaaS onboarding failures are “wrong records” + caching.\n\n---\n"
+    },
+    {
+      "id": "services-core-s02-b-ttl-caching-why-we-changed-it-doesn-t-mean-it-s-changed",
+      "module_id": "services-core",
+      "order_index": 2,
+      "heading": "B) TTL + caching (why “we changed it” doesn’t mean “it’s changed”)",
+      "section_type": "explanation",
+      "body_markdown": "- **TTL** is “how long resolvers can keep the answer”\n\n- DNS changes propagate _over time_, and different resolvers cache independently\n\n\n**Failure fingerprints:**\n\n- Some users see the new site, others hit the old one\n\n- Works on phone hotspot but not office (different resolver path/caches)\n\n- “It fixed itself overnight” (TTL expiry)\n\n\n---\n"
+    },
+    {
+      "id": "services-core-s03-c-recursive-vs-authoritative-who-answers-who-knows",
+      "module_id": "services-core",
+      "order_index": 3,
+      "heading": "C) Recursive vs authoritative (who answers, who knows)",
+      "section_type": "explanation",
+      "body_markdown": "- **Authoritative server**: source of truth for a domain (holds the zone)\n\n- **Recursive resolver**: goes and finds answers on your behalf (ISP, corporate DNS, public resolvers)\n\n\n**Common MSP patterns:**\n\n- Internal DNS differs from public DNS (**split DNS**)\n\n- Resolver filtering/security blocks categories/domains\n\n- Misconfigured forwarders cause slow/failed lookups\n\n\n---\n"
+    },
+    {
+      "id": "services-core-s04-d-split-dns-the-1-msp-landmine",
+      "module_id": "services-core",
+      "order_index": 4,
+      "heading": "D) Split DNS (the #1 MSP landmine)",
+      "section_type": "explanation",
+      "body_markdown": "Split DNS = internal clients get one answer, external clients get another.\n\n**Symptoms:**\n\n- Works on-site, fails off-site (or vice versa)\n\n- VPN users resolve internal names wrong\n\n- SaaS “custom domain” works externally but internal points to old server\n\n\n**First checks:**\n\n- Which resolver is the client using?\n\n- Does name resolve differently on/off VPN?\n\n- Compare results from internal DNS vs public DNS\n\n\n---\n\n**Module 13.1 mini-checkpoint:**\n\n- Why can a DNS change “not work yet”? (TTL/caching)\n\n- What record type is used for SPF? (TXT)\n\n- What’s split DNS and why does it break VPN users? (different answers depending on resolver/path)\n\n\n---\n\n## 13.2 Directory concepts (identity store + authorization engine)\n"
+    },
+    {
+      "id": "services-core-s05-a-what-a-directory-is-no-vendor-worship",
+      "module_id": "services-core",
+      "order_index": 5,
+      "heading": "A) What a directory is (no vendor worship)",
+      "section_type": "explanation",
+      "body_markdown": "A directory is:\n\n- An **identity store** (users, devices, service accounts)\n\n- An **attribute store** (department, email, group membership)\n\n- An **authorization helper** (groups/roles used to grant access)\n\n\n**Core objects to teach:**\n\n- Users, groups, devices/computers\n\n- Service accounts (and why they’re sensitive)\n\n- Roles (especially in cloud)\n\n\n---\n"
+    },
+    {
+      "id": "services-core-s06-b-groups-and-authorization-how-access-is-actually-granted",
+      "module_id": "services-core",
+      "order_index": 6,
+      "heading": "B) Groups and authorization (how access is actually granted)",
+      "section_type": "explanation",
+      "body_markdown": "- **Authentication** answers “who are you?”\n\n- **Authorization** answers “what can you do?”\n\n\nGroups/roles are the bridge:\n\n- Add user to group → user gains access (file share, app, VPN, admin portal)\n\n- Remove user → access removed (joiner/mover/leaver processes)\n\n\n**MSP translation:** most access tickets are “user not in correct group” or “group doesn’t map to resource.”\n\n---\n\n**Module 13.2 mini-checkpoint:**\n\n- Directory = identity store or file store? (identity store)\n\n- Group membership affects what? (authorization/access)\n\n- Why are service accounts risky? (broad permissions + often weak lifecycle controls)\n\n\n---\n\n# Module 14: Authentication and Authorization\n\n## 14.1 Auth vs Authorization (teach this as a reflex)\n\n- **AuthN**: prove identity (password, MFA, certificate, device trust)\n\n- **AuthZ**: permissions (roles, groups, ACLs)\n\n\n**MSP translation:** “Can’t log in” ≠ “can’t access.” Don’t chase permissions if auth is failing.\n\n---\n\n## 14.2 MFA, SSO, Tokens (concept level that helps troubleshooting)\n"
+    },
+    {
+      "id": "services-core-s07-a-mfa",
+      "module_id": "services-core",
+      "order_index": 7,
+      "heading": "A) MFA",
+      "section_type": "explanation",
+      "body_markdown": "- Something you know + something you have/are\n    **Failure fingerprints:**\n\n- User gets MFA prompt loop\n\n- Number matching / push not arriving\n\n- New phone / time drift / app not registered\n\n\n---\n"
+    },
+    {
+      "id": "services-core-s08-b-sso-single-sign-on",
+      "module_id": "services-core",
+      "order_index": 8,
+      "heading": "B) SSO (Single Sign-On)",
+      "section_type": "explanation",
+      "body_markdown": "SSO means: you authenticate once, then other services trust that proof.\n\n**Mental model:**\n\n- An **Identity Provider (IdP)** issues a proof (token/assertion)\n\n- Apps/services accept it (Service Providers)\n\n\n**Failure fingerprints:**\n\n- Works in browser, fails in thick client (different token caches/flows)\n\n- Sign-in works off network but not on corporate network (proxy/inspection)\n\n- User sees repeated login prompts (token not issued/accepted)\n\n\n---\n"
+    },
+    {
+      "id": "services-core-s09-c-tokens-the-practical-concept",
+      "module_id": "services-core",
+      "order_index": 9,
+      "heading": "C) Tokens (the practical concept)",
+      "section_type": "explanation",
+      "body_markdown": "A token is a time-limited “receipt” that says:\n\n- who you are\n\n- what you’re allowed to do\n\n- when it expires\n\n- who issued it\n\n\n**Common MSP patterns:**\n\n- Token expiration causes sudden prompts\n\n- Device time drift breaks token/cert validation\n\n- Cached tokens cause “it works for me but not for them”\n\n\n---\n\n## 14.3 Kerberos/NTLM (just enough to recognize patterns)\n\nDon’t teach protocol internals—teach symptoms:\n\n**Kerberos (modern domain auth):**\n\n- Time-sensitive (clock skew matters)\n\n- Works best with proper DNS + domain connectivity\n\n\n**NTLM (older/fallback):**\n\n- Used when Kerberos can’t be used (name resolution/SPN issues, workgroup scenarios)\n\n- Often appears in legacy apps or misconfigurations\n\n\n**MSP translation:** if domain auth is acting weird, check **time sync + DNS + domain connectivity** first.\n\n---\n\n## 14.4 Least privilege + RBAC (how to keep environments sane)\n\n- **Least privilege**: only what’s needed, only when needed\n\n- **RBAC**: role-based access control (assign role → get permissions bundle)\n\n\n**Why techs should care:**\n\n- Reduces blast radius\n\n- Makes troubleshooting clearer (fewer mystery permissions)\n\n- Prevents “everyone is local admin” anti-pattern\n\n\n---\n\n**Module 14 mini-checkpoint:**\n\n- MFA is part of auth or authorization? (auth)\n\n- Why does time sync matter for domain auth and TLS? (tickets/cert validity)\n\n- Why does SSO fail in one app but not another? (different flows, token cache, app trust settings)\n\n\n---\n\n# Module 15: Core Business Services (MSP daily bread)\n\n## 15.1 Email flow (conceptual but useful)\n"
+    },
+    {
+      "id": "services-core-s10-a-the-simplest-mail-journey",
+      "module_id": "services-core",
+      "order_index": 10,
+      "heading": "A) The simplest mail journey",
+      "section_type": "explanation",
+      "body_markdown": "1. Sender’s mail system looks up recipient domain’s **MX**\n\n2. Connects via **SMTP**\n\n3. Filtering happens (sender, recipient side, sometimes both)\n\n4. Mailbox receives; client connects to read (IMAP/POP/Exchange protocols depending on platform)\n\n\n**MSP translation:** delivery issues can be DNS (MX), reputation/filtering, or client config.\n\n---\n"
+    },
+    {
+      "id": "services-core-s11-b-spam-filtering-deliverability-spf-dkim-dmarc-conceptually",
+      "module_id": "services-core",
+      "order_index": 11,
+      "heading": "B) Spam filtering + deliverability (SPF/DKIM/DMARC conceptually)",
+      "section_type": "explanation",
+      "body_markdown": "Teach as three checks:\n\n- **SPF**: “is this server allowed to send for this domain?” (TXT record policy)\n\n- **DKIM**: “is this message signed by the domain?” (cryptographic signature)\n\n- **DMARC**: “what should receivers do if SPF/DKIM fail?” + reporting\n\n\n**Failure fingerprints:**\n\n- Outbound mail goes to spam suddenly (reputation, SPF/DKIM misalignment)\n\n- New vendor can’t send on behalf of domain (SPF not updated)\n\n- Spoofing incidents (DMARC not enforced)\n\n\n**First checks:**\n\n- Confirm DNS records exist and match expected values\n\n- Verify which service is actually sending mail (source changes break SPF)\n\n- Look at headers (high-level) to see pass/fail indicators\n\n\n---\n\n**Module 15.1 mini-checkpoint:**\n\n- Which DNS record points to mail servers? (MX)\n\n- Which record type commonly holds SPF/DMARC? (TXT)\n\n- What does DKIM prove? (message signed; integrity/authenticity from domain)\n\n\n---\n\n## 15.2 File sharing (SMB) + permissions\n"
+    },
+    {
+      "id": "services-core-s12-a-smb-basics-msps-need",
+      "module_id": "services-core",
+      "order_index": 12,
+      "heading": "A) SMB basics MSPs need",
+      "section_type": "explanation",
+      "body_markdown": "- SMB is the common Windows file sharing protocol (TCP 445)\n\n- Access depends on: network reachability + authentication + authorization\n\n\n**Failure fingerprints:**\n\n- Prompts for credentials repeatedly (auth/token/SSO issue)\n\n- “Access denied” (authorization/ACL)\n\n- Slow browsing / timeouts (network/latency/DFS issues in some environments)\n\n\n**First checks:**\n\n- Can you reach the server by name and IP? (DNS/L3)\n\n- Can you authenticate? (identity)\n\n- Does the user/group have access? (permissions)\n\n\n---\n"
+    },
+    {
+      "id": "services-core-s13-b-permission-model-conceptual",
+      "module_id": "services-core",
+      "order_index": 13,
+      "heading": "B) Permission model (conceptual)",
+      "section_type": "explanation",
+      "body_markdown": "- **Share permissions** (coarse gate) + **NTFS permissions** (fine control)\n\n- Group-based access beats user-by-user grants\n\n\n**MSP translation:** stop “fixing” access by granting Everyone Full Control.\n\n---\n\n**Module 15.2 mini-checkpoint:**\n\n- SMB uses which port? (445)\n\n- “Can see share but can’t open folder” → usually? (NTFS authorization)\n\n- Why prefer groups? (manageable + auditable + least privilege)\n\n\n---\n\n## 15.3 Printers as a network service (the “pipeline” reminder)\n\nPrinter issues often involve:\n\n- Name/IP resolution (DNS/DHCP)\n\n- Port configuration (TCP/IP vs WSD)\n\n- Driver/spooler service\n\n- Printer sleep/offline\n\n\n**First checks:**\n\n- Can you ping printer IP?\n\n- Is the port correct and stable (static/reserved IP)?\n\n- Is spooler healthy?\n\n\n---\n\n## 15.4 Remote access: RDP, VPN, and “zero trust” concept\n"
+    },
+    {
+      "id": "services-core-s14-a-rdp-remote-desktop",
+      "module_id": "services-core",
+      "order_index": 14,
+      "heading": "A) RDP (Remote Desktop)",
+      "section_type": "explanation",
+      "body_markdown": "- RDP is a remote session protocol (commonly TCP 3389, sometimes behind gateways)\n    **Failure fingerprints:**\n\n- Can’t connect (network/port)\n\n- Connects then drops (session/timeout, policy, unstable link)\n\n- Credential issues (auth)\n\n\n**First checks:**\n\n- Reachability to host\n\n- User allowed (Remote Desktop Users group / policy)\n\n- NLA/credential context issues\n\n\n---\n"
+    },
+    {
+      "id": "services-core-s15-b-vpn-tunnel-routing-dns-behavior",
+      "module_id": "services-core",
+      "order_index": 15,
+      "heading": "B) VPN (tunnel + routing + DNS behavior)",
+      "section_type": "explanation",
+      "body_markdown": "Teach VPN as three things:\n\n1. **Tunnel establishment** (session)\n\n2. **Routes** (what traffic goes into tunnel)\n\n3. **DNS** (what names resolve to internal resources)\n\n\n**Failure fingerprints:**\n\n- VPN connects but nothing internal works (routes/DNS)\n\n- Only some apps work (split tunnel, firewall, DNS split)\n\n- Frequent disconnects (session stability)\n\n\n---\n"
+    },
+    {
+      "id": "services-core-s16-c-zero-trust-conceptual-for-msp-framing",
+      "module_id": "services-core",
+      "order_index": 16,
+      "heading": "C) Zero trust (conceptual, for MSP framing)",
+      "section_type": "explanation",
+      "body_markdown": "Zero trust is the idea that:\n\n- Network location alone isn’t trusted\n\n- Access decisions use identity, device posture, and policy\n\n- VPN is not always the “magic on/off switch” anymore\n\n\n**MSP translation:** expect more “conditional access/device compliance” issues than classic LAN-only assumptions.\n\n---\n\n**Module 15 mini-checkpoint:**\n\n- VPN connected but can’t resolve internal names → likely? (DNS over VPN / split DNS)\n\n- RDP fails but ping works → likely? (port/firewall/NLA)\n\n- Zero trust shifts problems toward what layer? (identity/policy more than pure network)\n\n\n---\n\n# Perception of Choice: Services entry paths\n"
+    },
+    {
+      "id": "services-core-s17-option-a-dns-directory-first",
+      "module_id": "services-core",
+      "order_index": 17,
+      "heading": "Option A: DNS & Directory First",
+      "section_type": "explanation",
+      "body_markdown": "Start with DNS + directory → then auth → then email/SMB/RDP/VPN\n"
+    },
+    {
+      "id": "services-core-s18-option-b-auth-first",
+      "module_id": "services-core",
+      "order_index": 18,
+      "heading": "Option B: Auth First",
+      "section_type": "explanation",
+      "body_markdown": "Start with auth/SSO/MFA → then directory → then service-specific troubleshooting\n"
+    },
+    {
+      "id": "services-core-s19-option-c-business-services-first",
+      "module_id": "services-core",
+      "order_index": 19,
+      "heading": "Option C: Business Services First",
+      "section_type": "explanation",
+      "body_markdown": "Start with email/SMB/remote access → then backfill DNS/directory/auth as “root causes”\n\nAll roads lead to the same mental model: **services sit on DNS + identity + network**.\n\n---\n\n# Practical add-ons (MSP-ready)\n\n- **DNS quick reference:** record types + TTL + recursion vs authority + split DNS checklist\n\n- **Auth triage card:** auth vs authorization + MFA/SSO/token failure patterns\n\n- **Email deliverability card:** SPF/DKIM/DMARC symptoms + what to check first\n\n- **Remote access decision tree:** tunnel/routes/DNS + RDP reachability/auth/policy"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+:root {
+  --font-heading: "Avenir Next Condensed", "Franklin Gothic Medium", "Trebuchet MS", sans-serif;
+  --font-body: "Avenir Next", "Segoe UI", "Trebuchet MS", sans-serif;
+  --font-mono: "Menlo", "Consolas", "Courier New", monospace;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --shadow-panel: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.app-root[data-theme="phosphor"] {
+  --bg-main: #091111;
+  --bg-panel: #121a1a;
+  --bg-panel-alt: #172423;
+  --text-main: #eaf4f1;
+  --text-muted: #b0c4c0;
+  --line: #3f6760;
+  --accent: #7ef2b6;
+  --accent-soft: #234f43;
+  --danger: #ff6d66;
+}
+
+.app-root[data-theme="amber"] {
+  --bg-main: #14100b;
+  --bg-panel: #201910;
+  --bg-panel-alt: #302315;
+  --text-main: #fff1dc;
+  --text-muted: #e1c8a8;
+  --line: #87613a;
+  --accent: #ffbf66;
+  --accent-soft: #513a1f;
+  --danger: #ff7d60;
+}
+
+.app-root[data-theme="cyan"] {
+  --bg-main: #071118;
+  --bg-panel: #0f1a22;
+  --bg-panel-alt: #152938;
+  --text-main: #e8f6ff;
+  --text-muted: #bdd0dc;
+  --line: #396b88;
+  --accent: #71d6ff;
+  --accent-soft: #1f4560;
+  --danger: #ff6f6f;
+}

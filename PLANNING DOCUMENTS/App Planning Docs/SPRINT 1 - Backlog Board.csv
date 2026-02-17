@@ -1,0 +1,11 @@
+id,title,priority,owner,estimate_days,depends_on,status,definition_of_done
+T1,MVP Scope Freeze,P0,Product,1,,Ready,"Scope doc approved with explicit in/out list for Sprint 1."
+T2,Technical Architecture RFC v1,P0,Tech Lead,1,T1,Ready,"RFC approved for stack, auth, RBAC, storage, and API boundaries."
+T3,Data Model v1,P0,Backend,1,T2,Ready,"Core entities and versioning fields finalized and migration-ready."
+T4,API Contract v1,P0,Backend,1,"T2;T3",Ready,"Contract published with auth model, error model, and endpoint definitions."
+T5,AppShell plus Atomic Tokens,P0,Frontend,2,T1,Ready,"Shell regions, drawer tabs, nav, and theme token wiring are functional."
+T6,Learning Module Reader v1,P0,Frontend,1.5,"T4;T5",Ready,"Networking module renders with section nav and completion state."
+T7,Lab Runner v1,P0,Frontend+Backend,2,"T4;T5",Ready,"Single lab flow supports case file, branching, simulated output tabs, and submission."
+T8,Notes and Evidence Capture plus Export,P0,Frontend+Backend,1.5,"T4;T7",Ready,"Timestamped evidence, note save, and ticket-note export/copy work end-to-end."
+T9,QA and Accessibility Gate,P1,QA,1,"T6;T7;T8",Ready,"E2E happy path passes; reduced motion and contrast checks pass; no blocker defects."
+T10,Demo Script and Exit Review,P1,Product+Tech Lead,0.5,T9,Ready,"Ten-minute demo script validated and sprint exit criteria signed off."
